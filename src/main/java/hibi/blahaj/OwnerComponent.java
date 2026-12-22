@@ -29,9 +29,9 @@ public class OwnerComponent implements TooltipProvider {
 
 	@Override
 	public void addToTooltip(Item.@NonNull TooltipContext context, @NonNull Consumer<Component> textConsumer, @NonNull TooltipFlag type, DataComponentGetter components) {
-		@Nullable OwnerComponent owner = components.get(BlahajDataComponentTypes.OWNER);
+		OwnerComponent owner = components.get(BlahajDataComponentTypes.OWNER);
 		if (owner != null) {
-			@Nullable Component customName = components.get(DataComponents.CUSTOM_NAME);
+			Component customName = components.get(DataComponents.CUSTOM_NAME);
 			if (customName == null) {
 				textConsumer.accept(Component.translatable("tooltip.blahaj.owner.craft", owner.getOwnerName()).withStyle(ChatFormatting.GRAY));
 			} else {
