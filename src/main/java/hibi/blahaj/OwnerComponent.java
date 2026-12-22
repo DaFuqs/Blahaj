@@ -10,6 +10,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
 import org.jspecify.annotations.*;
 
+import java.util.*;
 import java.util.function.*;
 
 public class OwnerComponent implements TooltipProvider {
@@ -38,6 +39,18 @@ public class OwnerComponent implements TooltipProvider {
 				textConsumer.accept(Component.translatable("tooltip.blahaj.owner.rename", customName, owner.getOwnerName()).withStyle(ChatFormatting.GRAY));
 			}
 		}
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) return false;
+		OwnerComponent that = (OwnerComponent) o;
+		return Objects.equals(ownerName, that.ownerName);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hashCode(ownerName);
 	}
 
 }
