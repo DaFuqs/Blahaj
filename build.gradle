@@ -21,15 +21,18 @@ dependencies {
 }
 
 processResources {
-	inputs.property "version", project.version
-	inputs.property "minecraft_version", project.minecraft_version
-	inputs.property "loader_version", project.loader_version
+	def version = project.version
+	def minecraft_version = project.minecraft_version
+	def loader_version = project.loader_version
+	inputs.property "version", version
+	inputs.property "minecraft_version", minecraft_version
+	inputs.property "loader_version", loader_version
 	filteringCharset "UTF-8"
 
 	filesMatching("fabric.mod.json") {
-		expand "version": project.version,
-			"minecraft_version": project.minecraft_version,
-			"loader_version": project.loader_version
+		expand "version": version,
+			"minecraft_version": minecraft_version,
+			"loader_version": loader_version
 	}
 }
 
@@ -45,20 +48,10 @@ java {
 }
 
 jar {
-	inputs.property "archivesName", project.base.archivesName
+	def projectName = project.name
+	inputs.property "projectName", projectName
 
 	from("LICENSE") {
-		rename { "${it}_${inputs.properties.archivesName}" }
-	}
-}
-
-publishing {
-	publications {
-		mavenJava(MavenPublication) {
-			from components.java
-		}
-	}
-
-	repositories {
+		rename { "${it}_$projectName" }
 	}
 }
